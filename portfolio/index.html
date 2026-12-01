@@ -420,8 +420,9 @@ footer .in{display:flex;flex-wrap:wrap;gap:14px;justify-content:space-between;al
 }
 
 
-/* the cover is removed for now */
-#hero{display:none!important}
+/* long cover, full width, same 3:1 proportion as the CircleU page */
+.banner{max-width:none!important;margin:0!important;border-radius:0!important}
+.banner img{width:100%;height:auto;aspect-ratio:3/1!important;object-fit:cover}
 </style>
 </head>
 <body>
@@ -435,7 +436,7 @@ footer .in{display:flex;flex-wrap:wrap;gap:14px;justify-content:space-between;al
 <div class="menu" id="menu" role="dialog" aria-modal="true" aria-label="Chapters"><div class="mh"><span class="word">WILDLING</span><button type="button" id="menu-close">✕</button></div><ol id="menu-list"></ol></div>
 <canvas id="fx" aria-hidden="true"></canvas><div id="ring" aria-hidden="true"></div><div id="lock" aria-hidden="true"><i></i><i></i><i></i><i></i></div><div id="lockl" aria-hidden="true"></div>
 <div class="sheet">
-<section class="banner" id="hero" aria-label="Wildling"><img id="bn-img" alt="Wildling poster: three kittens leaping towards a glowing purple hand holding a feather" fetchpriority="high"><canvas id="leaves" aria-hidden="true"></canvas><div class="glow" id="glow"></div></section>
+<section class="banner" id="hero" aria-label="Wildling"><img id="bn-img" src="media/banner-wide.webp" alt="Wildling poster: three kittens leaping towards a glowing purple hand holding a feather" fetchpriority="high"><canvas id="leaves" aria-hidden="true"></canvas><div class="glow" id="glow"></div></section>
 <section class="ch intro" id="c-overview" data-nav="概览与背景|Overview and context"><div class="wrap"><div>
 <span class="lbl"><span class="zh">产品与体验设计案例</span><span class="en">Product and experience design case study</span></span>
 <h1><span class="zh">Wildling：面向公共展览的可解释 AI 交互装置</span><span class="en">Wildling: an explainable AI interactive installation for public exhibition</span></h1>
