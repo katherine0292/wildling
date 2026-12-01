@@ -418,6 +418,37 @@ footer .in{display:flex;flex-wrap:wrap;gap:14px;justify-content:space-between;al
   .blk{margin-top:28px}
   .vrow{padding-block:24px}
 }
+
+/* ===== overview layer (added) ===== */
+.vseg{display:inline-flex;border:1px solid var(--line-2);border-radius:99px;padding:3px}
+.vseg button{padding:5px 12px;border-radius:99px;font-size:12.5px;color:var(--ink-2);white-space:nowrap;cursor:pointer;border:0;background:none;font-family:inherit}
+.vseg button[aria-pressed="true"]{background:var(--ink);color:var(--paper)}
+html[lang="en"] .gl-zh{display:none!important}html:not([lang="en"]) .gl-en{display:none!important}
+html.view-concise section.ch:not(#c-overview):not(#c-glance){display:none}
+html.view-concise .rail,html.view-concise .menu-btn,html.view-concise .chip-now{display:none}
+#c-glance{padding-block:clamp(36px,4.5vw,64px)}
+.gl-head{display:flex;flex-wrap:wrap;gap:14px 28px;align-items:end;justify-content:space-between;margin-bottom:26px}
+.gl-head h2{margin:0;font-size:clamp(26px,3.3vw,44px);line-height:1.1;letter-spacing:-.03em;font-weight:600;max-width:24ch}
+.gl-nums{display:flex;gap:clamp(18px,3vw,44px);flex-wrap:wrap}.gl-nums div b{display:block;font-size:clamp(34px,4.4vw,60px);line-height:1;letter-spacing:-.04em;font-weight:500;color:var(--acc-ink)}.gl-nums div span{display:block;font-size:13px;color:var(--ink-2);margin-top:6px;max-width:16ch}
+.gl-rows{border-top:1px solid var(--line-2)}
+.gl-row{display:grid;grid-template-columns:200px minmax(0,1fr);gap:28px;padding:20px 0;border-bottom:1px solid var(--line-2)}
+.gl-row>h3{margin:0;font-size:12px;letter-spacing:.14em;text-transform:uppercase;color:var(--acc-ink);font-weight:600;padding-top:3px}
+.gl-row p{margin:0;font-size:clamp(15px,1.15vw,17px);line-height:1.55;max-width:74ch}
+.gl-row ol{margin:0;padding:0;list-style:none;display:grid;gap:12px;max-width:74ch;counter-reset:gl}
+.gl-row ol li{position:relative;padding-left:34px;font-size:clamp(15px,1.15vw,17px);line-height:1.55;counter-increment:gl}
+.gl-row ol li::before{content:counter(gl);position:absolute;left:0;top:1px;width:22px;height:22px;border-radius:50%;background:var(--acc-soft);color:var(--acc-ink);font-size:12px;font-weight:600;display:grid;place-items:center}
+.gl-row ol li b{font-weight:600}
+.gl-shots{display:flex;gap:16px;overflow-x:auto;scroll-snap-type:x proximity;padding:4px 2px 12px;margin:0 calc(-1 * max(18px,(100vw - 1180px)/2));padding-inline:max(18px,calc((100vw - 1180px)/2));overscroll-behavior-x:contain}
+.gl-shot{flex:none;scroll-snap-align:start;border:0;background:none;padding:0;text-align:left;cursor:zoom-in;color:inherit;font:inherit}
+.gl-shot img{display:block;height:clamp(340px,56vh,520px);width:auto;border-radius:14px;box-shadow:0 16px 34px -22px rgba(0,0,0,.5);background:#eee}
+.gl-shots.wide .gl-shot img{height:clamp(190px,30vh,290px)}
+.gl-shots.wide .gl-shot small{max-width:420px}
+.gl-shot small{display:block;margin-top:9px;font-size:12px;color:var(--ink-2);max-width:230px}
+.gl-act{display:flex;flex-wrap:wrap;gap:12px;margin-top:24px}.gl-act a,.gl-act button{font:500 14px var(--f);text-decoration:none;padding:11px 20px;border-radius:99px;border:1px solid var(--ink);color:var(--ink);background:none;cursor:pointer}.gl-act .p{background:var(--ink);color:var(--paper)}
+.gl-lb{position:fixed;inset:0;z-index:200;display:grid;place-items:center;background:rgba(15,13,10,.92);opacity:0;visibility:hidden;transition:opacity .3s,visibility 0s .3s}.gl-lb.open{opacity:1;visibility:visible;transition:opacity .3s}
+.gl-lb img{max-width:min(92vw,1000px);max-height:82vh;border-radius:12px}.gl-lb p{position:absolute;left:0;right:0;bottom:calc(18px + env(safe-area-inset-bottom,0px));text-align:center;color:#ddd;font-size:12px;margin:0}
+.gl-lb button{position:absolute;border:1px solid rgba(255,255,255,.4);background:rgba(0,0,0,.3);color:#fff;width:44px;height:44px;border-radius:50%;cursor:pointer;font-size:18px}.gl-lb .x{top:calc(16px + env(safe-area-inset-top,0px));right:16px}.gl-lb .n{top:50%;margin-top:-22px}.gl-lb .l{left:16px}.gl-lb .r{right:16px}
+@media(max-width:800px){.gl-shots.wide .gl-shot img{height:180px}.gl-row{grid-template-columns:1fr;gap:8px}.gl-shots{margin:0 -18px;padding-inline:18px}.gl-shot img{height:min(60vh,460px)}.gl-lb .n{top:auto;bottom:64px;margin:0}.vseg button{padding:5px 9px}}
 </style>
 </head>
 <body>
@@ -425,7 +456,7 @@ footer .in{display:flex;flex-wrap:wrap;gap:14px;justify-content:space-between;al
 <a class="word" href="#hero">WILDLING</a>
 <button class="menu-btn" id="menu-open" type="button" aria-haspopup="dialog"><i><b></b><b></b></i><span>Menu</span></button>
 <span class="sp"></span>
-<div class="seg" role="group" aria-label="Language"><button type="button" id="l-zh" aria-pressed="true">中</button><button type="button" id="l-en" aria-pressed="false">EN</button></div>
+<div class="vseg" id="viewseg" role="group" aria-label="View"><button type="button" data-v="concise" aria-pressed="true"><span class="gl-zh">精简</span><span class="gl-en">Concise</span></button><button type="button" data-v="full" aria-pressed="false"><span class="gl-zh">完整</span><span class="gl-en">Full</span></button></div><div class="seg" role="group" aria-label="Language"><button type="button" id="l-zh" aria-pressed="true">中</button><button type="button" id="l-en" aria-pressed="false">EN</button></div>
 </div><span class="prog" id="prog"></span></header>
 <nav class="rail" id="railnav" aria-label="Chapters"><ol id="rail"><span class="dot" id="rail-dot"></span></ol></nav>
 <div class="menu" id="menu" role="dialog" aria-modal="true" aria-label="Chapters"><div class="mh"><span class="word">WILDLING</span><button type="button" id="menu-close">✕</button></div><ol id="menu-list"></ol></div>
@@ -439,6 +470,7 @@ footer .in{display:flex;flex-wrap:wrap;gap:14px;justify-content:space-between;al
 <div class="ctas"><a class="pill dark" href="https://katherine0292.github.io/wildling/" target="_blank" rel="noopener">▶ <span class="zh">试玩</span><span class="en">Play the build</span></a><a class="pill" href="https://github.com/katherine0292/wildling" target="_blank" rel="noopener"><span class="zh">源码与文档</span><span class="en">Source and docs</span> ↗</a></div></div>
 <div class="stats"><div><b class="num" data-c="3">3</b><p><span class="zh">轮迭代：V1 原型、V2、V3.1</span><span class="en">iterations: V1 prototypes, V2, V3.1</span></p></div><div><b class="num" data-c="23">23</b><p><span class="zh">条决策记录，含选项、代价与推翻条件</span><span class="en">decision records with options, cost and overturn conditions</span></p></div><div><b class="num" data-c="123">123</b><p><span class="zh">个确定性回放测试，CI 中运行</span><span class="en">deterministic replay tests, run in CI</span></p></div><div><b class="num" data-c="0">0</b><p><span class="zh">次因追踪失效扣减关系值（回放验证）</span><span class="en">relationship points lost to invalid tracking (replay-verified)</span></p></div></div>
 </div></section>
+<section class="ch" id="c-glance" data-nav="速览|At a glance"><div class="wrap"><div class="gl-head"><h2><span class="gl-zh">面向公共展览的可解释 AI 交互装置：观众用手照顾三只小猫，并能看懂它们为什么这样反应。</span><span class="gl-en">An explainable AI installation for a public exhibition: visitors care for three kittens by hand and can see why each one reacts as it does.</span></h2><div class="gl-nums"><div><b>23</b><span><span class="gl-zh">条决策记录（含选项、成本、推翻条件）</span><span class="gl-en">decision records with options, cost and overturn conditions</span></span></div><div><b>3</b><span><span class="gl-zh">类失败原因被分开</span><span class="gl-en">failure causes kept apart</span></span></div><div><b>5</b><span><span class="gl-zh">项需求显示在 MIND 面板</span><span class="gl-en">needs shown in the MIND panel</span></span></div></div></div><div class="gl-rows"><div class="gl-row"><h3><span class="gl-zh">问题</span><span class="gl-en">Problem</span></h3><div><p><span class="gl-zh">在无人引导的展厅里，靠手速推断意图并不可靠：V1 把慢手当抚摸、快手当威胁，抖动、姿势变化和路人都被误读；信任只是一个数字，没人知道是哪个动作改变了它。</span><span class="gl-en">In an unattended gallery, inferring intent from hand speed is unreliable: V1 read slow hands as petting and fast hands as threats, so jitter, posture changes and passers-by were misread, and trust was one number nobody could explain.</span></p></div></div><div class="gl-row"><h3><span class="gl-zh">证据</span><span class="gl-en">Evidence</span></h3><div><p><span class="gl-zh">我对 V2 做了自查：一屏约 20 个界面元素；抚摸时选着“喂食”工具却毫无反应，是最严重的根因。V2 通过了全部测试，但用户第一分钟仍在读界面。</span><span class="gl-en">My own audit of V2 counted about 20 interface elements on a screen, and stroking with the Feed tool selected did nothing, the most serious root cause. V2 passed every test, yet users still spent the first minute reading the interface.</span></p></div></div><div class="gl-row"><h3><span class="gl-zh">关键决策与取舍</span><span class="gl-en">Decisions and trade-offs</span></h3><div><ol><li><span class="gl-zh">把两轮 Brief 转为 2 份 PRD、23 条决策记录和需求追溯矩阵；砍掉开放聊天、公开信任条、“学会你的个性”、成长条和生成式结局。</span><span class="gl-en">Turned two rounds of briefs into 2 PRDs, 23 decision records and a traceability matrix, and cut open chat, the public trust bar, “learns your personality”, the growth bar and a generative ending.</span></li><li><span class="gl-zh">区分预训练感知、规则决策与统计适应，用效用打分驱动行为；“三层原因模型”区分追踪丢失、手势不明确和角色拒绝，而拒绝不扣信任。</span><span class="gl-en">Kept pre-trained perception, rule-based decisions and statistical adaptation apart, with utility scoring driving behaviour; a three-layer cause model separates tracking loss, unclear gestures and character refusal, and a refusal never costs trust.</span></li><li><span class="gl-zh">从 V2 重构为 V3.1：取消工具栏和成长条，改为“手即界面”，手和鼠标功能对等。</span><span class="gl-en">Rebuilt V2 as V3.1: no toolbar or growth bar, “the hand is the interface”, with hand and mouse reaching the same features.</span></li></ol></div></div><div class="gl-row"><h3><span class="gl-zh">验证</span><span class="gl-en">Validation</span></h3><div><p><span class="gl-zh">确定性回放验收测试在 CI 中运行；已验证和未测量的结果分开列出，每项指标注明证据类型。</span><span class="gl-en">Deterministic replay acceptance tests run in CI; verified and unmeasured results are reported separately and each metric names its evidence type.</span></p></div></div><div class="gl-row"><h3><span class="gl-zh">成果</span><span class="gl-en">Result</span></h3><div><p><span class="gl-zh">独立交付可玩的 V3.1：PRD、AI 行为、体验与界面、前端和核心逻辑、测试与文档都由我完成。</span><span class="gl-en">Delivered a playable V3.1 solo: PRDs, AI behaviour, experience and interface, front-end and core logic, tests and docs.</span></p></div></div><div class="gl-row"><h3><span class="gl-zh">边界与下一步</span><span class="gl-en">Limits and next step</span></h3><div><p><span class="gl-zh">真实场地的手势准确率尚未测量，在评估真实手势之前不给出准确率数字。下一步：采集 16 位参与者数据来训练并评估手势模型，开展 10 人研究，并在目标设备上跑 4 小时、30 次轮换。</span><span class="gl-en">Real-venue gesture accuracy has not been measured, so no figure is given before evaluation on real hands. Next: capture 16 participants to train and evaluate the gesture model, run the 10-person study, and test 4 hours and 30 turnovers on the target device.</span></p></div></div><div class="gl-row"><h3><span class="gl-zh">产品界面</span><span class="gl-en">Product screens</span></h3><div class="gl-shots wide"><button type="button" class="gl-shot" data-glk="0"><img src="media/v3-cover.webp" alt="" loading="lazy"><small class="gl-zh">Wildling V3.1</small><small class="gl-en">Wildling V3.1</small></button><button type="button" class="gl-shot" data-glk="1"><img src="media/v3-journal.webp" alt="" loading="lazy"><small class="gl-zh">为什么 Ember 更亲近你</small><small class="gl-en">Why Ember warmed to you</small></button><button type="button" class="gl-shot" data-glk="2"><img src="media/mk-5-ai-view.webp" alt="" loading="lazy"><small class="gl-zh">AI 视角：系统看到了什么</small><small class="gl-en">AI view: what the system sees</small></button><button type="button" class="gl-shot" data-glk="3"><img src="media/v2-hand.webp" alt="" loading="lazy"><small class="gl-zh">手势操作</small><small class="gl-en">Hand gestures</small></button><button type="button" class="gl-shot" data-glk="4"><img src="media/v2-refusal-staff.webp" alt="" loading="lazy"><small class="gl-zh">拒绝行为的解释</small><small class="gl-en">A refusal, explained</small></button></div></div></div><div class="gl-act"><a class="p" href="../" target="_blank" rel="noopener"><span class="gl-zh">在线试玩 ↗</span><span class="gl-en">Play Wildling ↗</span></a><button type="button" data-gl-full><span class="gl-zh">查看完整案例 ↓</span><span class="gl-en">View the full case ↓</span></button></div></div></section>
 <section class="ch alt" id="c-bg" data-nav="背景与问题|Context"><div class="wrap">
 <div class="head"><div class="row"><span class="lbl">01 · <span class="zh">背景与问题</span><span class="en">Context and problem</span></span></div><h2><span class="zh">无人引导的展厅里，以手速推断意图并不可靠</span><span class="en">In an unattended gallery, inferring intent from hand speed is unreliable</span></h2></div>
 <div class="g2"><div>
@@ -808,6 +840,27 @@ footer .in{display:flex;flex-wrap:wrap;gap:14px;justify-content:space-between;al
   }
 })();
 
+</script>
+<div class="gl-lb" id="gl-lb" role="dialog" aria-modal="true"><button type="button" class="x" data-n="0" aria-label="Close">✕</button><button type="button" class="n l" data-n="-1" aria-label="Previous">←</button><img id="gl-lbimg" alt=""><button type="button" class="n r" data-n="1" aria-label="Next">→</button><p id="gl-lbcap"></p></div>
+<script>
+(function(){
+  var KEY="wl-view",R=document.documentElement;
+  function get(){try{return localStorage.getItem(KEY)==="full"?"full":"concise"}catch(e){return"concise"}}
+  function set(v,save){R.classList.toggle("view-concise",v==="concise");Array.prototype.forEach.call(document.querySelectorAll("#viewseg button"),function(b){b.setAttribute("aria-pressed",b.dataset.v===v)});if(save){try{localStorage.setItem(KEY,v)}catch(e){}}requestAnimationFrame(function(){dispatchEvent(new Event("resize"))})}
+  set(get(),false);
+  function reveal(){var h=location.hash.slice(1);if(!h)return;var el=document.getElementById(h);if(el&&!el.offsetParent&&R.classList.contains("view-concise")){set("full",true);setTimeout(function(){el.scrollIntoView()},60)}}
+  addEventListener("hashchange",reveal);reveal();
+  document.addEventListener("click",function(e){
+    var b=e.target.closest("#viewseg button");if(b){set(b.dataset.v,true);if(b.dataset.v==="concise")scrollTo(0,0);return}
+    if(e.target.closest("[data-gl-full]")){set("full",true);var s=document.getElementById("c-glance");var n=s&&s.nextElementSibling;if(n)setTimeout(function(){n.scrollIntoView({behavior:"smooth"})},80);return}
+    var sh=e.target.closest(".gl-shot");if(sh){list=Array.prototype.map.call(document.querySelectorAll(".gl-shot"),function(x){return{src:x.querySelector("img").currentSrc||x.querySelector("img").src,cap:(function(){var s=x.querySelectorAll("small");for(var i=0;i<s.length;i++){if(s[i].offsetParent)return s[i].textContent}return""})()}});k=+sh.dataset.glk;show();lb.classList.add("open");return}
+    var n=e.target.closest(".gl-lb [data-n]");if(n){var v=+n.dataset.n;if(v){k=(k+v+list.length)%list.length;show()}else lb.classList.remove("open");return}
+    if(e.target===lb)lb.classList.remove("open");
+  });
+  var lb=document.getElementById("gl-lb"),list=[],k=0;
+  function show(){var it=list[k];document.getElementById("gl-lbimg").src=it.src;document.getElementById("gl-lbcap").textContent=it.cap+"  ·  "+(k+1)+" / "+list.length}
+  addEventListener("keydown",function(e){if(!lb.classList.contains("open"))return;if(e.key==="Escape")lb.classList.remove("open");else if(e.key==="ArrowRight"){k=(k+1)%list.length;show()}else if(e.key==="ArrowLeft"){k=(k-1+list.length)%list.length;show()}},true);
+})();
 </script>
 </body>
 </html>
