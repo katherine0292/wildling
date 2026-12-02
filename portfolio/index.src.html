@@ -651,10 +651,10 @@ html.zh .wmeta span{letter-spacing:.06em;font-weight:400}
 .banner{margin-top:32px;border-radius:20px;overflow:hidden;border:1px solid var(--line);cursor:zoom-in}
 .banner img{width:100%;height:auto}
 .lines{display:grid;gap:0}
-.lines>div{display:grid;grid-template-columns:46px 1fr;gap:14px;padding:16px 0;border-top:1px solid var(--line);align-items:baseline}
+.lines>div{display:grid;grid-template-columns:46px 1fr;gap:14px;padding:16px 0;border-top:1px solid var(--line);align-items:start}
 .lines>div:last-child{border-bottom:1px solid var(--line)}
-.lines i{font-style:normal;font-size:13px;color:var(--ink3);font-weight:700}
-.lines b{font-size:17px;font-weight:700;letter-spacing:-.01em}html.zh .lines b{font-weight:500;letter-spacing:0}
+.lines i{padding-top:6px;font-style:normal;font-size:13px;color:var(--ink3);font-weight:700}
+.lines b{display:block;font-size:17px;font-weight:700;letter-spacing:-.01em}html.zh .lines b{font-weight:500;letter-spacing:0}
 .cons{display:grid;grid-template-columns:repeat(5,1fr);gap:10px}
 .con{padding:16px 14px;border-radius:16px;border:1px solid var(--line);background:rgba(255,255,255,.04)}
 .con b{display:block;font-size:26px;line-height:1.1;letter-spacing:-.02em;font-weight:700}html.zh .con b{font-weight:500;letter-spacing:0}
@@ -708,7 +708,7 @@ html.zh .con small{letter-spacing:.04em;font-weight:400}
 .vimgs figcaption{font-size:12px;color:var(--ink2);margin-top:6px;line-height:1.35}
 .vt{display:grid;grid-template-columns:1fr 1.15fr;gap:36px;align-items:center}
 .vt .tabs{display:grid;gap:0}
-.vt .tabs button{display:grid;grid-template-columns:34px 1fr;gap:12px;text-align:left;padding:15px 0;border-top:1px solid var(--line);align-items:baseline;transition:.3s}
+.vt .tabs button{display:grid;grid-template-columns:34px 1fr;gap:12px;text-align:left;padding:15px 0;border-top:1px solid var(--line);align-items:start;transition:.3s}
 .vt .tabs button:last-child{border-bottom:1px solid var(--line)}
 .vt .tabs i{font-style:normal;font-size:13px;color:var(--ink3);font-weight:700}
 .vt .tabs b{font-size:18px;font-weight:700;color:var(--ink2);transition:.3s}html.zh .vt .tabs b{font-weight:500}
@@ -725,7 +725,7 @@ html.zh .con small{letter-spacing:.04em;font-weight:400}
 .hot b{position:absolute;left:-1px;top:-1px;width:20px;height:20px;border-radius:7px 0 7px 0;background:var(--sage);color:#161D12;font-size:11.5px;display:grid;place-items:center}
 .hot.on{background:rgba(243,206,135,.18);border-color:var(--sage);box-shadow:0 0 0 3px rgba(243,206,135,.2)}
 .hs-list{display:grid;gap:0}
-.hs-list button{display:grid;grid-template-columns:26px 1fr;gap:10px;text-align:left;padding:10px 0;border-top:1px solid var(--line);align-items:baseline}
+.hs-list button{display:grid;grid-template-columns:26px 1fr;gap:10px;text-align:left;padding:10px 0;border-top:1px solid var(--line);align-items:start}
 .hs-list button:last-child{border-bottom:1px solid var(--line)}
 .hs-list .i{font-size:12.5px;color:var(--ink3);font-weight:700}.hs-list .t{font-size:15px;font-weight:700;color:var(--ink2)}html.zh .hs-list .t{font-weight:500}
 .hs-list .d{grid-column:2;font-size:13px;color:var(--ink2);display:none;margin-top:2px}
@@ -898,6 +898,7 @@ video,.hs-img img,.fig1 img{max-width:100%}
   .side h2.h{font-size:26px;line-height:1.25}
   .side .lede{max-width:none}
 }
+.vt .tabs button>:first-child,.hs-list button>:first-child{padding-top:3px}
 </style>
 </head><body>
 <span class="prog" id="prog"></span>
@@ -964,9 +965,9 @@ video,.hs-img img,.fig1 img{max-width:100%}
       <p class="note"><span class="tagl c">[Client]</span><lat>Brief</lat>&nbsp;<span data-t="stated in a brief|中的要求"></span> &nbsp; <span class="tagl p">[Proposal]</span><span data-t="my proposal in the PRD|PRD 中我提出的方案"></span> &nbsp; <span class="tagl">[To confirm]</span><span data-t="needs sign-off|需负责人确认"></span></p></div>
     <div class="rv"><span class="k" data-t="Scope|范围"></span>
       <div class="lines">
-        <div><i>P0</i><b data-t="Single visitor · camera plus alternative input · quality gate · utility behaviour · bounded adaptation · explanatory feedback · turnover|单人体验 · 摄像头与替代输入 · 质量门控 · 效用行为 · 有界适应 · 解释性反馈 · 换人清空"></b></div>
-        <div><i>P1–2</i><b data-t="Full skeleton and genetics · long-form mode · generative recap · multi-visitor control|完整骨架与基因 · 长时间模式 · 生成式总结 · 多访客控制"></b></div>
-        <div class="out"><i>—</i><b data-t="Accounts · cloud video analysis · emotion recognition · voice chat · payments|账号社交 · 云端视频分析 · 情绪识别 · 语音聊天 · 付费"></b></div>
+        <div><i>P0</i><b data-t="Single visitor ·¦camera plus alternative input ·¦quality gate ·¦utility behaviour ·¦bounded adaptation ·¦explanatory feedback ·¦turnover|单人体验 ·¦摄像头与替代输入 ·¦质量门控 ·¦效用行为 ·¦有界适应 ·¦解释性反馈 ·¦换人清空"></b></div>
+        <div><i>P1–2</i><b data-t="Full skeleton and genetics ·¦long-form mode ·¦generative recap ·¦multi-visitor control|完整骨架与基因 ·¦长时间模式 ·¦生成式总结 ·¦多访客控制"></b></div>
+        <div class="out"><i>—</i><b data-t="Accounts ·¦cloud video analysis ·¦emotion recognition ·¦voice chat ·¦payments|账号社交 ·¦云端视频分析 ·¦情绪识别 ·¦语音聊天 ·¦付费"></b></div>
       </div></div>
     <div class="rv"><span class="k" data-t="Five deliberate exclusions|明确不做的五项"></span>
       <div class="cuts5">
