@@ -953,7 +953,7 @@ video,.hs-img img,.fig1 img{max-width:100%}
         <div class="qd"><span data-t="Design question|设计问题"></span><p data-t="How can users trust that every reaction has a basis, and blame neither themselves nor the character when it errs?|如何让用户相信每次反应都有依据，出错时既不怪自己，也不怪角色？"></p></div>
       </div>
     </div>
-    <div class="defn rv"><span class="k" data-t="Product definition|产品定义"></span><p data-t="In every case the user can tell whether the system lost the hand or the character made a choice|任何情况下，用户都能分辨：是系统没有识别到手，还是角色自己做出了选择"></p></div>
+    <div class="defn rv"><span class="k" data-t="Product definition|产品定义"></span><p data-t="In every case the user can tell whether the system lost the hand or the character made a choice|任何情况下，用户都能分辨：¦是系统没有识别到手，¦还是角色自己做出了选择"></p></div>
   </div>
 </div></section>
 
@@ -1099,11 +1099,11 @@ const T=(s)=>{const i=s.indexOf('|');const p=s.split('|');return L==='en'?p[0]:p
 const esc=s=>s.replace(/[&<>"]/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;'}[c]));
 
 /* ---------- language ---------- */
-const PHR='.h,.big,.one,.hero .sub,.qd p,.pull,.lay h4,.vr h3';
+const PHR='.h,.big,.one,.hero .sub,.qd p,.pull,.lay h4,.lay p,.vr h3,.vr dd,.defn p,.chx p,.cuts5 p,.nots div,.note2,.lines b,.ev p,.ev b,.hs-list .d,.hs-list .t,.vt .tabs p,.vt .tabs .why,.vt .tabs b,.scn dd,.scn .opts button,.con span,.side .lede,.vimgs figcaption,.stat p,.hud p,.flow5 span,.spec4 p,.ico span';
 const SPLIT=/(?<=[，。；：？！、])|(?<=[.?!:;,—→])\s+/;
 const isCJK=s=>/[　-鿿＀-￯]/.test(s);
 function pieces(text){const out=[];text.split('¦').forEach(seg=>{let ps=seg.split(SPLIT).map(x=>x.trim()).filter(Boolean),acc='';ps.forEach((p,i)=>{acc=acc?acc+(isCJK(acc.slice(-1))?'':' ')+p:p;const short=isCJK(acc)?acc.replace(/[^　-鿿]/g,'').length<4:acc.length<14;if(!short||/[.?!。！？]$/.test(acc)||i===ps.length-1){out.push(acc);acc=''}});if(acc)out.push(acc)});return out}
-function phrase(){$$(PHR).forEach(el=>{if(!el.hasAttribute('data-t')&&!el.closest('.scene')&&el.dataset.ph)return;el.dataset.ph=1;const nodes=[...el.childNodes];el.textContent='';nodes.forEach(n=>{if(n.nodeType===3){const ps=pieces(n.textContent);ps.forEach((p,i)=>{const sp=document.createElement('span');const short=isCJK(p)?p.replace(/[^　-鿿]/g,'').length<=10:p.length<=22;sp.className='u'+(short?' nb':'');sp.textContent=p;el.appendChild(sp);if(i<ps.length-1&&!isCJK(p.slice(-1)))el.appendChild(document.createTextNode(' '))})}else if(n.nodeType===1&&n.tagName!=='BR'){const sp=document.createElement('span');sp.className='u';sp.appendChild(n);el.appendChild(sp)}else el.appendChild(n)})})}
+function phrase(){$$(PHR).forEach(el=>{if(el.dataset.ph)return;el.dataset.ph=1;const nodes=[...el.childNodes];el.textContent='';nodes.forEach(n=>{if(n.nodeType===3){const ps=pieces(n.textContent);ps.forEach((p,i)=>{const sp=document.createElement('span');const short=isCJK(p)?p.replace(/[^　-鿿]/g,'').length<=10:p.length<=22;sp.className='u'+(short?' nb':'');sp.textContent=p;el.appendChild(sp);if(i<ps.length-1&&!isCJK(p.slice(-1)))el.appendChild(document.createTextNode(' '))})}else if(n.nodeType===1&&n.tagName!=='BR'){const sp=document.createElement('span');sp.className='u';sp.appendChild(n);el.appendChild(sp)}else el.appendChild(n)})})}
 /* Chinese version: Latin runs keep the English version's weight and letter-spacing */
 const LATIN=/[A-Za-z0-9]+(?:[ .,'’&/+\-–·%:#()×≠→]+[A-Za-z0-9]+)*/g;let latinBusy=false;
 function latin(root=document.body){if(L==='en'||latinBusy)return;latinBusy=true;
@@ -1112,7 +1112,7 @@ function latin(root=document.body){if(L==='en'||latinBusy)return;latinBusy=true;
   nodes.forEach(n=>{const s=n.nodeValue,f=document.createDocumentFragment();let last=0;s.replace(LATIN,(m,off)=>{if(off>last)f.append(s.slice(last,off));const sp=document.createElement('lat');sp.textContent=m;f.append(sp);last=off+m.length;return m});if(last<s.length)f.append(s.slice(last));if(/flex|grid/.test(getComputedStyle(n.parentNode).display)){const wr=document.createElement('lat');wr.appendChild(f);n.replaceWith(wr)}else n.replaceWith(f)});
   latinBusy=false}
 new MutationObserver(()=>{if(L!=='en')requestAnimationFrame(()=>latin())}).observe(document.documentElement,{childList:true,subtree:true});
-function applyText(){$$('[data-t]').forEach(el=>{el.innerHTML=T(el.dataset.t)});$$('.dots a span').forEach(s=>s.textContent=T(s.dataset.n))}
+function applyText(){$$('[data-t]').forEach(el=>{el.innerHTML=T(el.dataset.t);delete el.dataset.ph});$$('.dots a span').forEach(s=>s.textContent=T(s.dataset.n))}
 function setLang(l){L=l;R.lang=l==='en'?'en':'zh-CN';R.classList.toggle('zh',l!=='en');$('#l-zh').setAttribute('aria-pressed',l!=='en');$('#l-en').setAttribute('aria-pressed',l==='en');ss('wl-lang',l);applyText();phrase();buildBA()}
 $('#l-zh').onclick=()=>setLang('zh');$('#l-en').onclick=()=>setLang('en');
 
@@ -1146,6 +1146,7 @@ function renderScn(){
   $$('#scn-opts button').forEach(b=>b.onclick=()=>{sc=+b.dataset.i;renderScn()});
   const s=SCN[sc];
   $('#scn-out').innerHTML=`<div class="out on"><div class="layer"><span class="lchip" style="--c:${s[3]}">${T('Layer|第')} ${s[1]} ${T('·|层 ·')} ${T(s[2])}</span><span class="rc">${s[4]}</span></div><dl><div><dt>${T('User sees|用户看到')}</dt><dd>${T(s[5])}</dd></div><div><dt>${T('System records|系统记录')}</dt><dd>${T(s[6])}</dd></div><div><dt>${T('Effect on the bond|对关系的影响')}</dt><dd class="no">${T(s[7])}</dd></div></dl></div>`;
+  phrase();
 }
 /* interaction clips */
 const VT=[
@@ -1158,6 +1159,7 @@ let vi=0;
 function renderVT(){
   $('#vtabs').innerHTML=VT.map((v,i)=>`<button type="button" aria-pressed="${i===vi}" data-i="${i}"><i>0${i+1}</i><b>${T(v[1])}</b><p>${T(v[2])}</p><span class="why">${T(v[3])}</span></button>`).join('');
   $$('#vtabs button').forEach(b=>b.onclick=()=>{vi=+b.dataset.i;renderVT();playVT()});
+  phrase();
 }
 function playVT(){const v=$('#vtv'),s=VT[vi];v.poster=U('media/'+s[0]+'.jpg');v.src='media/'+s[0]+'.mp4';v.load();const p=v.play();if(p&&p.catch)p.catch(()=>{})}
 /* hotspots */
@@ -1167,6 +1169,7 @@ function renderHS(){
   $('#hs-list').innerHTML=HS.map((h,i)=>`<button type="button" data-h="${i}" class="${i===hi?'on':''}"><span class="i">${i+1}</span><span class="t">${T(h[0])}</span><span class="d">${T(h[1])}</span></button>`).join('');
   $$('#hs-list button,.hot').forEach(b=>b.onclick=()=>{hi=+b.dataset.h;renderHS()});
   $$('.hot').forEach((b,i)=>b.classList.toggle('on',i===hi));
+  phrase();
 }
 /* before/after */
 function buildBA(){$('#bag').innerHTML=`<div class="ba" style="--p:50%;width:360px;max-width:100%;aspect-ratio:16/10;border-radius:14px;padding:0"><div class="cl" style="inset:0;border-radius:14px"><img data-s="media/feast.jpg" alt="V3.1" src="${U('media/feast.jpg')}"><img class="af" data-s="media/v2-growth.webp" alt="V2" src="${U('media/v2-growth.webp')}"><span class="hd"></span></div><span class="t l" style="top:10px">V3.1</span><span class="t r" style="top:10px">V2</span><input type="range" min="2" max="98" value="50" aria-label="Compare"></div>`;
