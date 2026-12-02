@@ -805,6 +805,65 @@ html.zh .eyebrow{letter-spacing:.06em;font-weight:400}
   .g2c,.flowbar{grid-template-columns:1fr}
   .end .wrap1{padding:0 20px}
 }
+
+/* ---- v2: wider canvas, bigger pictures, type scaled to the space ---- */
+.chap{padding:64px 0 56px}
+.chap>.wrap{max-width:1320px;grid-template-columns:230px 1fr;gap:56px;padding:0 48px}
+.main>*+*{margin-top:40px}
+.side .no{font-size:72px}
+.side h2.h{font-size:28px;line-height:1.22}html.zh .side h2.h{font-size:25px;line-height:1.38}
+.side .lede{font-size:15px;line-height:1.55}
+.k{font-size:12.5px;margin-bottom:16px}
+.pull{font-size:20px}
+.defn p{font-size:30px}html.zh .defn p{font-size:27px}
+.stat b{font-size:60px}.stat p{font-size:14px;max-width:18ch}
+.con b{font-size:28px}.con span{font-size:13.5px}
+.lay{padding:26px}.lay h4{font-size:24px}.lay p{font-size:15px}.lay code{font-size:12px}
+.scn{grid-template-columns:300px 1fr;padding:28px;gap:32px}.scn .opts button{font-size:15px;padding:12px 16px}.scn dd{font-size:15.5px}
+.chx h4{font-size:18px}.chx p{font-size:14.5px}.chx>div{padding:16px 0}
+.nots div{font-size:15px;padding:14px 18px}
+.cuts5 h4{font-size:17px}.cuts5 p{font-size:13.5px}
+.lines b{font-size:18px}
+.flowbar b{font-size:16px}
+/* iteration: text on top, four large pictures below */
+.vr{grid-template-columns:1fr;gap:20px;padding:36px 0}
+.vr .vtxt{display:grid;grid-template-columns:260px 1fr;gap:12px 40px;align-items:start}
+.vr .vn{font-size:60px}
+.vr h3{font-size:25px;margin:6px 0 0}
+.vr dl{grid-template-columns:1fr 1fr;gap:28px}.vr dt{font-size:12px}.vr dd{font-size:16px;line-height:1.5}
+.vimgs{grid-template-columns:repeat(2,1fr);gap:14px}
+.vimgs .i{aspect-ratio:16/9.4;border-radius:14px}
+.vimgs figcaption{font-size:14px;margin-top:8px}
+.g2c{grid-template-columns:1fr 1fr;gap:44px}
+.ba{--pw:100%}
+/* interaction */
+.flow5 b{font-size:18px}.flow5 span{font-size:14px}
+.vt{grid-template-columns:.8fr 1.4fr;gap:40px}
+.vt .tabs b{font-size:21px}.vt .tabs p{font-size:15px}.vt .tabs .why{font-size:13.5px}.vt .tabs button{padding:17px 0}
+.hs{grid-template-columns:1fr;gap:22px}
+.hs-img{border-radius:18px}
+.hs-list{grid-template-columns:1fr 1fr;gap:0 44px}
+.hs-list .t{font-size:17px}.hs-list .d{font-size:14.5px}.hs-list button{padding:13px 0}.hs-list .i{font-size:14px}
+.hot b{width:26px;height:26px;font-size:13.5px}
+/* design system, evaluation */
+.tok div{height:96px}.tok b{font-size:15px}
+.spec4 b{font-size:42px}.spec4 p{font-size:14px}
+.ico{font-size:13px;padding:18px 6px 12px}.ico svg{width:30px;height:30px}
+.ev>div{grid-template-columns:250px 1fr 96px;padding:18px 0}.ev b{font-size:17px}.ev p{font-size:15px}.st{font-size:13px}
+/* hero + end */
+.whero-in{max-width:1320px;padding:0 48px 56px}
+.wtitle h1{font-size:104px}.wtitle .sub{font-size:22px}
+.hud{width:380px}.hud p{font-size:15px}
+.end .wrap1{max-width:1320px}
+.big2{font-size:150px}.tag2{font-size:18px}
+@media(max-width:900px){
+  .chap>.wrap{grid-template-columns:1fr;padding:0 20px;gap:18px}
+  .side .no{font-size:44px}.side h2.h{font-size:24px}html.zh .side h2.h{font-size:22px}
+  .vr .vtxt{grid-template-columns:1fr}.vr dl{grid-template-columns:1fr;gap:12px}.vr .vn{font-size:44px}.vr h3{font-size:21px}
+  .vimgs{grid-template-columns:1fr}.hs-list{grid-template-columns:1fr}.vt{grid-template-columns:1fr}
+  .scn{grid-template-columns:1fr}.stat b{font-size:44px}.defn p{font-size:22px}html.zh .defn p{font-size:20px}
+  .wtitle h1{font-size:60px}.big2{font-size:64px}.whero-in{padding:0 20px 28px}.hud{width:100%}
+}
 </style>
 </head><body>
 <span class="prog" id="prog"></span>
@@ -921,11 +980,11 @@ html.zh .eyebrow{letter-spacing:.06em;font-weight:400}
 <div class="wrap">
   <aside class="side"><span class="no">04</span><h2 class="h" data-t="Three builds, one lesson each|三轮构建，各有一条教训"></h2></aside>
   <div class="main">
-    <div class="vr rv"><div><div class="vn">V1</div><h3 data-t="Two routes compared|比较两条交互路线"></h3><dl><div><dt data-t="Goal|目标"></dt><dd data-t="Autonomous life or care tools: which suits an exhibition?|“自主生活”还是“照护工具”更适合展览？"></dd></div><div><dt data-t="Finding|发现"></dt><dd class="f" data-t="Hand speed is misread; trust is one unexplained number|手速会被误读；信任是个无法解释的数字"></dd></div></dl></div>
+    <div class="vr rv"><div class="vtxt"><div><div class="vn">V1</div><h3 data-t="Two routes compared|比较两条交互路线"></h3></div><dl><div><dt data-t="Goal|目标"></dt><dd data-t="Autonomous life or care tools: which suits an exhibition?|“自主生活”还是“照护工具”更适合展览？"></dd></div><div><dt data-t="Finding|发现"></dt><dd class="f" data-t="Hand speed is misread; trust is one unexplained number|手速会被误读；信任是个无法解释的数字"></dd></div></dl></div>
       <div class="vimgs"><figure><div class="i" data-zoom="media/v1-a-intro.webp"><img src="media/v1-a-intro.webp" alt="" loading="lazy"></div><figcaption data-t="A · entry|A · 入口"></figcaption></figure><figure><div class="i" data-zoom="media/v1-a-play.webp"><img src="media/v1-a-play.webp" alt="" loading="lazy"></div><figcaption data-t="A · hand cursor and MIND|A · 手形光标与 MIND"></figcaption></figure><figure><div class="i" data-zoom="media/v1-b-intro.webp"><img src="media/v1-b-intro.webp" alt="" loading="lazy"></div><figcaption data-t="B · hand or mouse|B · 选择手或鼠标"></figcaption></figure><figure><div class="i" data-zoom="media/v1-b-play.webp"><img src="media/v1-b-play.webp" alt="" loading="lazy"></div><figcaption data-t="B · tools and need bars|B · 三个工具与需求条"></figcaption></figure></div></div>
-    <div class="vr rv"><div><div class="vn">V2</div><h3 data-t="Evidence, intent and choice kept apart|把证据、意图与选择分开"></h3><dl><div><dt data-t="Goal|目标"></dt><dd data-t="Evaluable recognition, explainable decisions, bounded adaptation|可评估的识别、可解释的决策、有界适应"></dd></div><div><dt data-t="Finding|发现"></dt><dd class="f" data-t="Met the brief, but the first minute went on reading; tools and growth bar felt like a task list|满足 Brief，但首分钟都在读界面；工具与成长条像任务清单"></dd></div></dl></div>
+    <div class="vr rv"><div class="vtxt"><div><div class="vn">V2</div><h3 data-t="Evidence, intent and choice kept apart|把证据、意图与选择分开"></h3></div><dl><div><dt data-t="Goal|目标"></dt><dd data-t="Evaluable recognition, explainable decisions, bounded adaptation|可评估的识别、可解释的决策、有界适应"></dd></div><div><dt data-t="Finding|发现"></dt><dd class="f" data-t="Met the brief, but the first minute went on reading; tools and growth bar felt like a task list|满足 Brief，但首分钟都在读界面；工具与成长条像任务清单"></dd></div></dl></div>
       <div class="vimgs"><figure><div class="i" data-zoom="media/v2-growth.webp"><img src="media/v2-growth.webp" alt="" loading="lazy"></div><figcaption data-t="Growth panel, six tools|成长面板、6 个工具"></figcaption></figure><figure><div class="i" data-zoom="media/v2-hand.webp"><img src="media/v2-hand.webp" alt="" loading="lazy"></div><figcaption data-t="Tracked hand|追踪的手"></figcaption></figure><figure><div class="i" data-zoom="media/v2-hiss.webp"><img src="media/v2-hiss.webp" alt="" loading="lazy"></div><figcaption data-t="A standoff|小猫之间的对峙"></figcaption></figure><figure><div class="i" data-zoom="media/v2-tricks.webp"><img src="media/v2-tricks.webp" alt="" loading="lazy"></div><figcaption data-t="Teaching a trick|教把戏"></figcaption></figure></div></div>
-    <div class="vr rv"><div><div class="vn">V3.1</div><h3 data-t="The hand is the interface|手即界面"></h3><dl><div><dt data-t="Goal|目标"></dt><dd data-t="Cut first-minute cost: reach out instead of picking a tool|缩短首分钟理解成本：直接伸手，不选工具"></dd></div><div><dt data-t="Finding|发现"></dt><dd class="f" data-t="Real hands needed 3D features, a palm-on-back rule and larger targets, all in V3.1|真实的手需要 3D 特征、掌心落背规则和更大的点击目标，均已纳入"></dd></div></dl></div>
+    <div class="vr rv"><div class="vtxt"><div><div class="vn">V3.1</div><h3 data-t="The hand is the interface|手即界面"></h3></div><dl><div><dt data-t="Goal|目标"></dt><dd data-t="Cut first-minute cost: reach out instead of picking a tool|缩短首分钟理解成本：直接伸手，不选工具"></dd></div><div><dt data-t="Finding|发现"></dt><dd class="f" data-t="Real hands needed 3D features, a palm-on-back rule and larger targets, all in V3.1|真实的手需要 3D 特征、掌心落背规则和更大的点击目标，均已纳入"></dd></div></dl></div>
       <div class="vimgs"><figure><div class="i" data-zoom="media/mk-3-act1-approach.webp"><img src="media/mk-3-act1-approach.webp" alt="" loading="lazy"></div><figcaption data-t="Wireframe · approach|设计稿 · 靠近"></figcaption></figure><figure><div class="i" data-zoom="media/v3-cover.webp"><img src="media/v3-cover.webp" alt="" loading="lazy"></div><figcaption data-t="Entry|入口"></figcaption></figure><figure><div class="i" data-zoom="media/v3-journal.webp"><img src="media/v3-journal.webp" alt="" loading="lazy"></div><figcaption data-t="A score card per kitten|每只小猫一张得分卡"></figcaption></figure><figure><div class="i ct" data-zoom="media/v3-phone.webp"><img src="media/v3-phone.webp" alt="" loading="lazy"></div><figcaption data-t="Phone portrait|手机竖屏"></figcaption></figure></div></div>
     <div class="g2c rv"><div><span class="k" data-t="Same screen, V3.1 → V2: drag|同屏对比 V3.1 → V2：左右拖动"></span><div id="bag"></div></div>
       <div><span class="k" data-t="My audit|自查"></span><p class="pull" data-t="A V2 screen carried about 20 interface elements. V3.1 keeps a name with three hearts, one pouch and one MIND panel.|V2 同屏约 20 个界面元素；V3.1 只保留名称与三颗心、一个小包、一个 MIND 面板。"></p><p class="note2" data-t="Route dropped: a bought 3D cat, a procedural cat library and a photo ground, none beat the hand-drawn world. R2–R8 were flow problems a new picture cannot fix.|放弃的路线：购买的 3D 猫、程序化猫库、照片地面，都不及手绘世界；R2–R8 是流程问题，换画面解决不了。"></p></div></div>
